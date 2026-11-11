@@ -1,0 +1,4 @@
+# secure: no   (x=0 vs x=1 -> y=1 vs y=0)
+# expect vsi: reject
+var x : H; var y : L;
+if x mod 2 = 0 then { y := 1 } else { y := 0 }

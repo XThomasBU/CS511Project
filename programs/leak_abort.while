@@ -1,0 +1,4 @@
+# secure: no, termination leak only   (x=1 aborts, x=0 terminates)
+# expect vsi: accept
+var x : H; var y : L;
+if x > 0 then { abort } else { skip }

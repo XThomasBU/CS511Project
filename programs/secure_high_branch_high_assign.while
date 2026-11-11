@@ -1,0 +1,4 @@
+# secure: yes
+# expect vsi: accept
+var x : H; var y : L;
+if y > 0 then { x := 1 } else { x := 2 }

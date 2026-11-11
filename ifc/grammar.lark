@@ -1,0 +1,63 @@
+// Shared front end: the While language used by every mechanism.
+//
+//   var x : H;  var y : L;
+//   y := 0;
+//   if x > 0 then { y := 1 } else { skip };
+//   while y < 10 do { y := y + 1 }
+
+?start: program
+
+program: decl* stmts?
+
+decl: "var" NAME ":" LEVEL ";"
+
+stmts: stmt (";" stmt)* ";"?
+
+?stmt: "skip"                                        -> skip
+     | "abort"                                       -> abort
+     | NAME ":=" expr                                -> assign
+     | "if" expr "then" block "else" block           -> if_
+     | "while" expr "do" block                       -> while_
+
+block: "{" stmts? "}"
+
+// ---- expressions (lowest to highest precedence) ----
+?expr: or_expr
+
+?or_expr: and_expr
+        | or_expr "or" and_expr                      -> binop_or
+
+?and_expr: not_expr
+         | and_expr "and" not_expr                   -> binop_and
+
+?not_expr: cmp_expr
+         | "not" not_expr                            -> not_
+
+?cmp_expr: sum
+         | sum CMP_OP sum                            -> cmp
+
+?sum: term
+    | sum ADD_OP term                                -> arith
+
+?term: atom
+     | term MUL_OP atom                              -> arith
+
+?atom: INT                                           -> num
+     | "true"                                        -> true
+     | "false"                                       -> false
+     | NAME                                          -> var
+     | "-" atom                                      -> neg
+     | "(" expr ")"
+
+LEVEL: "L" | "H"
+CMP_OP: "==" | "!=" | "<=" | ">=" | "<" | ">" | "="
+ADD_OP: "+" | "-"
+MUL_OP: "*" | "/" | "mod"
+
+NAME: /(?!(skip|abort|if|then|else|while|do|var|true|false|and|or|not|mod)\b)[a-zA-Z_][a-zA-Z0-9_]*/
+
+%import common.INT
+%import common.WS
+%import common.SH_COMMENT
+%ignore WS
+%ignore SH_COMMENT

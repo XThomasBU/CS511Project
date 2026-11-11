@@ -1,0 +1,4 @@
+# secure: no   (x=0 vs x=1 -> y differs)
+# expect vsi: reject
+var x : H; var y : L;
+y := x
