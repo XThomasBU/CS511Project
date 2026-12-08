@@ -1,0 +1,7 @@
+# secure: no   (2nd iteration copies x into y via z: x=0 vs x=1 -> y differs)
+# expect vsi: reject
+# expect vs97: reject
+# expect hs06: reject
+var x : H; var y : L; var z : H; var i : L;
+z := 0; y := 0; i := 0;
+while i < 2 do { y := z; z := x; i := i + 1 }

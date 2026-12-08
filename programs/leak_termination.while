@@ -1,5 +1,7 @@
 # secure: no, termination leak only   (x=0 terminates, x=1 diverges)
 # expect vsi: accept
+# expect vs97: reject
+# expect hs06: accept
 var x : H; var y : L;
 while x > 0 do { skip };
 y := 1

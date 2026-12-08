@@ -5,8 +5,8 @@ One While language, one parser, one benchmark, several mechanisms added one at a
 | # | Mechanism | Kind | Status |
 |---|-----------|------|--------|
 | 1 | Volpano, Smith & Irvine 1996 — flow-insensitive types | static | `ifc/vsi.py` |
-| 2 | Volpano & Smith 1997 — termination rules | static | todo (override `check_while`, `check_abort`) |
-| 3 | Hunt & Sands 2006 — flow-sensitive types | static | todo |
+| 2 | Volpano & Smith 1997 — termination rules | static | `ifc/vs97.py` |
+| 3 | Hunt & Sands 2006 — flow-sensitive types | static | `ifc/hs06.py` |
 | 4 | Austin & Flanagan 2009 — no-sensitive-upgrade monitor | dynamic | todo (needs an interpreter) |
 
 ## Setup (Python 3.10+)
@@ -22,6 +22,8 @@ One While language, one parser, one benchmark, several mechanisms added one at a
     ifc/syntax.py      AST nodes (each carries its line number)
     ifc/lattice.py     L ⊑ H, join
     ifc/vsi.py         mechanism 1
+    ifc/vs97.py        mechanism 2
+    ifc/hs06.py        mechanism 3
     programs/*.while   benchmark
     tests/             parser tests + benchmark runner
 

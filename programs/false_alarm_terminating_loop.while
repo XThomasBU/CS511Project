@@ -1,0 +1,7 @@
+# secure: yes   (loop on x always terminates, y is set either way)
+# expect vsi: accept
+# expect vs97: reject
+# expect hs06: accept
+var x : H; var y : L;
+while x > 0 do { x := x - 1 };
+y := 1

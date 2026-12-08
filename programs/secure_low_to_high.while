@@ -1,4 +1,6 @@
 # secure: yes
 # expect vsi: accept
+# expect vs97: accept
+# expect hs06: accept
 var x : H; var y : L;
 x := y
