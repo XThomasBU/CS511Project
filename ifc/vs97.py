@@ -25,8 +25,8 @@ changes, so the flow-insensitive false alarms of mechanism 1 remain;
 mechanism 3 (Hunt and Sands 2006) addresses those.
 
 Not modelled: the paper also treats partial operations (e.g. division by
-zero) as possible non-termination. Our language has no interpreter yet, so
-`/` and `mod` are treated as total.
+zero) as possible non-termination. In our interpreter `/` and `mod` are
+total (dividing by zero gives 0), so this does not arise.
 """
 from __future__ import annotations
 

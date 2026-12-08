@@ -7,7 +7,7 @@ One While language, one parser, one benchmark, several mechanisms added one at a
 | 1 | Volpano, Smith & Irvine 1996 — flow-insensitive types | static | `ifc/vsi.py` |
 | 2 | Volpano & Smith 1997 — termination rules | static | `ifc/vs97.py` |
 | 3 | Hunt & Sands 2006 — flow-sensitive types | static | `ifc/hs06.py` |
-| 4 | Austin & Flanagan 2009 — no-sensitive-upgrade monitor | dynamic | todo (needs an interpreter) |
+| 4 | Austin & Flanagan 2009 — no-sensitive-upgrade monitor | dynamic | `ifc/nsu.py` |
 
 ## Setup (Python 3.10+)
 
@@ -24,8 +24,10 @@ One While language, one parser, one benchmark, several mechanisms added one at a
     ifc/vsi.py         mechanism 1
     ifc/vs97.py        mechanism 2
     ifc/hs06.py        mechanism 3
+    ifc/interp.py      interpreter (used by mechanism 4)
+    ifc/nsu.py         mechanism 4
     programs/*.while   benchmark
-    tests/             parser tests + benchmark runner
+    tests/             parser + interpreter tests, benchmark runner
 
 ## Language
 

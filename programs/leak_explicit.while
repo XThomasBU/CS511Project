@@ -2,5 +2,6 @@
 # expect vsi: reject
 # expect vs97: reject
 # expect hs06: reject
+# expect nsu: reject
 var x : H; var y : L;
 y := x

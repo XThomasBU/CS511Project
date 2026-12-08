@@ -2,5 +2,6 @@
 # expect vsi: reject
 # expect vs97: reject
 # expect hs06: reject
+# expect nsu: reject
 var x : H; var y : L;
 if x mod 2 = 0 then { y := 1 } else { y := 0 }

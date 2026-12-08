@@ -2,6 +2,7 @@
 # expect vsi: accept
 # expect vs97: reject
 # expect hs06: accept
+# expect nsu: accept
 var x : H; var y : L;
 while x > 0 do { skip };
 y := 1
