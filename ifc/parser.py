@@ -8,6 +8,7 @@ from __future__ import annotations
 from pathlib import Path
 
 from lark import Lark, Transformer, v_args
+from lark.exceptions import UnexpectedInput, VisitError
 
 from .lattice import Level
 from .syntax import (Abort, Assign, BinOp, Bool, Cmd, If, Num, Program, Seq,
@@ -108,7 +109,16 @@ class _ToAST(Transformer):
 
 
 def parse(source: str) -> Program:
-    prog = _ToAST().transform(_parser.parse(source))
+    """Raises SyntaxError for any program that is not well formed."""
+    try:
+        tree = _parser.parse(source)
+    except UnexpectedInput as e:
+        raise SyntaxError(
+            f"line {e.line}: syntax error\n{e.get_context(source)}") from None
+    try:
+        prog = _ToAST().transform(tree)
+    except VisitError as e:         # Lark wraps errors raised in _ToAST
+        raise e.orig_exc from None
     _check_declared(prog)
     return prog
 

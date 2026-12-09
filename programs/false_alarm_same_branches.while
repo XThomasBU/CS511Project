@@ -1,4 +1,7 @@
 # secure: yes   (both branches do the same thing)
 # expect vsi: reject
+# expect vs97: reject
+# expect hs06: reject
+# expect nsu: reject
 var x : H; var y : L;
 if x = 0 then { y := 1 } else { y := 1 }

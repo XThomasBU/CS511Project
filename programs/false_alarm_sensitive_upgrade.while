@@ -1,0 +1,8 @@
+# secure: yes   (y is 0 at the end either way; the monitor stops the x=1 run)
+# expect vsi: reject
+# expect vs97: reject
+# expect hs06: accept
+# expect nsu: reject
+var x : H; var y : L;
+if x > 0 then { y := 1 } else { skip };
+y := 0

@@ -1,4 +1,7 @@
 # secure: yes
 # expect vsi: accept
+# expect vs97: accept
+# expect hs06: accept
+# expect nsu: accept
 var x : H; var y : L;
 if y > 0 then { x := 1 } else { x := 2 }

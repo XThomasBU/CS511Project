@@ -1,5 +1,8 @@
 # secure: yes   (secret overwritten before the end)
 # expect vsi: reject
+# expect vs97: reject
+# expect hs06: accept
+# expect nsu: accept
 var x : H; var y : L;
 y := x;
 y := 5

@@ -1,5 +1,8 @@
 # secure: yes   (Hunt & Sands: x's level should drop to L after x := 0)
 # expect vsi: reject
+# expect vs97: reject
+# expect hs06: accept
+# expect nsu: accept
 var sec : H; var x : H; var y : L;
 x := sec;
 x := 0;

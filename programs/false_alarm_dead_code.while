@@ -1,0 +1,7 @@
+# secure: yes   (the leaking branch never runs)
+# expect vsi: reject
+# expect vs97: reject
+# expect hs06: reject
+# expect nsu: accept
+var x : H; var y : L;
+if false then { y := x } else { skip }
