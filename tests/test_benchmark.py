@@ -23,6 +23,14 @@ def cases():
                                    id=f"{mech}-{path.stem}")
 
 
+@pytest.mark.parametrize("path", PROGRAMS, ids=lambda p: p.stem)
+def test_header_complete(path):
+    """Exactly one `# expect` line per registered mechanism, so a missing
+    or misspelled line fails here instead of being skipped below."""
+    keys = [mech for mech, _ in EXPECT.findall(path.read_text())]
+    assert sorted(keys) == sorted(MECHANISMS)
+
+
 @pytest.mark.parametrize("path, mech, expected", list(cases()))
 def test_verdict(path, mech, expected):
     result = MECHANISMS[mech](parse_file(path)).run()
