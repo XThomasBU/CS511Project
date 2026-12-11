@@ -14,8 +14,26 @@ four mechanisms from the literature for a small While language and ran them on t
 | `hs06` | Hunt and Sands. "On Flow-Sensitive Security Types." POPL 2006. | A variable's level changes with each assignment. Only checks that L variables are L at the end. |
 | `nsu` | Austin and Flanagan. "Efficient Purely-Dynamic Information Flow Analysis." PLAS 2009. | Runs the program and tracks levels as it goes. Stops the run if an L variable is assigned inside an `if`/`while` on a secret. |
 
-The code for each is in `ifc/<name>.py`. The first three read the program text. `nsu`
-runs the program, with each secret set to 0 and to 1.
+The first three read the program text. `nsu` runs the program, with each secret set to
+0 and to 1.
+
+## Files
+
+    run.py                    runs the mechanisms on programs and prints the answers
+    ifc/grammar.lark          grammar of the While language
+    ifc/parser.py             turns program text into a syntax tree
+    ifc/syntax.py             the syntax tree node classes
+    ifc/lattice.py            the two levels L and H
+    ifc/vsi.py                mechanism vsi
+    ifc/vs97.py               mechanism vs97
+    ifc/hs06.py               mechanism hs06
+    ifc/interp.py             interpreter that runs a program
+    ifc/nsu.py                mechanism nsu, built on the interpreter
+    programs/*.while          the 14 test programs
+    tests/test_parser.py      tests for the parser
+    tests/test_interp.py      tests for the interpreter
+    tests/test_benchmark.py   checks each mechanism's answer on each program
+    tests/test_secure.py      checks which programs really leak, by running them
 
 ## Run
 
